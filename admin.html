@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ-панель | VIOLET STORE</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="logo">VIOLET<span>STORE</span></div>
+        <nav class="navigation">
+            <a href="/">Магазин</a>
+            <a href="/admin">Админ-панель</a>
+        </nav>
+    </header>
+
+    <main class="catalog">
+
+        <div class="section-heading">
+            <p class="subtitle">УПРАВЛЕНИЕ МАГАЗИНОМ</p>
+            <h2>Добавление товара</h2>
+        </div>
+
+        {% if message %}
+            <p>{{ message }}</p>
+        {% endif %}
+
+        <form method="POST" class="product-card">
+
+            <p>Название товара</p>
+            <input type="text" name="name"
+                   placeholder="Например, Наушники" required>
+
+            <p>Описание</p>
+            <textarea name="description"
+                      placeholder="Описание товара"></textarea>
+
+            <p>Цена в тенге</p>
+            <input type="number" name="price"
+                   placeholder="15000" min="0.01"
+                   step="0.01" required>
+
+            <p>Ссылка на изображение (необязательно)</p>
+            <input type="text" name="image"
+                   placeholder="https://example.com/image.jpg">
+
+            <button type="submit">
+                Добавить товар
+            </button>
+
+        </form>
+
+        <div class="section-heading" style="margin-top: 50px;">
+            <h2>Товары в базе данных</h2>
+        </div>
+
+        {% for product in products %}
+            <article class="product-card">
+                <h3>{{ product.name }}</h3>
+                <p>{{ product.description }}</p>
+                <p>{{ "%.0f"|format(product.price) }} ₸</p>
+            </article>
+        {% else %}
+            <p>В базе пока нет товаров.</p>
+        {% endfor %}
+
+    </main>
+
+    <footer class="footer">
+        © 2026 VIOLET STORE
+    </footer>
+
+</body>
+</html>

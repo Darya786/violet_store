@@ -1,0 +1,268 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #100d16;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+}
+
+/* Верхняя панель */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: #191321;
+    border-bottom: 1px solid #352343;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: #a855f7;
+}
+
+.navigation {
+    display: flex;
+    gap: 30px;
+}
+
+.navigation a {
+    color: #c9c2d1;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.navigation a:hover {
+    color: #c084fc;
+}
+
+.cart-button {
+    background: #7e22ce;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+/* Главный баннер */
+
+.hero {
+    min-height: 430px;
+    display: flex;
+    align-items: center;
+    padding: 70px 10%;
+    background:
+        radial-gradient(
+            circle at 80% 50%,
+            #58258a,
+            transparent 40%
+        ),
+        linear-gradient(120deg, #171020, #261435);
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.subtitle {
+    color: #c084fc;
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #b66aff;
+}
+
+.hero-description {
+    color: #c9c2d1;
+    margin-bottom: 30px;
+    line-height: 1.7;
+}
+
+.main-button {
+    display: inline-block;
+    padding: 15px 25px;
+    background: #9333ea;
+    color: white;
+    text-decoration: none;
+    border-radius: 9px;
+    transition: 0.3s;
+}
+
+.main-button:hover {
+    background: #a855f7;
+    transform: translateY(-3px);
+}
+
+/* Каталог */
+
+.catalog {
+    padding: 75px 8%;
+}
+
+.section-heading {
+    margin-bottom: 35px;
+}
+
+.section-heading h2 {
+    font-size: 30px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.product-card {
+    background: #1c1725;
+    border: 1px solid #352343;
+    border-radius: 15px;
+    padding: 25px;
+    transition: 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-6px);
+    border-color: #9333ea;
+}
+
+.product-image {
+    height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 75px;
+    background: #281c37;
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.product-card h3 {
+    margin-bottom: 10px;
+}
+
+.product-card p {
+    color: #a69caf;
+    margin-bottom: 20px;
+}
+
+.product-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.product-bottom span {
+    color: #c084fc;
+    font-weight: bold;
+}
+
+.product-bottom button {
+    background: #7e22ce;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.about {
+    text-align: center;
+    padding: 65px 10%;
+    background: #191321;
+}
+
+.about h2 {
+    color: #c084fc;
+    margin-bottom: 15px;
+}
+
+.about p {
+    color: #b9afc4;
+    line-height: 1.7;
+}
+
+.footer {
+    padding: 25px;
+    text-align: center;
+    color: #82788d;
+    font-size: 13px;
+}
+
+
+@media (max-width: 700px) {
+    .header {
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .navigation {
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .products {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+form input,
+form textarea {
+    display: block;
+    width: 100%;
+    margin: 10px 0 20px;
+    padding: 13px;
+    background: #100d16;
+    color: white;
+    border: 1px solid #52336b;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+form textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+form button {
+    padding: 13px 22px;
+    background: #9333ea;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+form button:hover {
+    background: #a855f7;
+}
