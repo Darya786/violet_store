@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Корзина | VIOLET STORE</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    
+<header class="header">
+    <div class="logo">VIOLET<span>STORE</span></div>
+
+    <nav class="navigation">
+        <a href="/">Главная</a>
+        <a href="/#catalog">Каталог</a>
+    </nav>
+
+    <div style="display:flex; gap:12px; align-items:center;">
+
+        <a href="/cart" class="cart-button">
+            Корзина <span id="cart-count">0</span>
+        </a>
+
+        {% if session.get("user_id") %}
+            <a href="/profile" class="cart-button">
+                Мой аккаунт
+            </a>
+        {% else %}
+            <a href="/login" class="cart-button">
+                Войти
+            </a>
+        {% endif %}
+
+    </div>
+</header>
+
+
+
+    <main class="catalog">
+
+        <div class="section-heading">
+
+            <p class="subtitle">ТВОИ ПОКУПКИ</p>
+
+            <h2>Корзина</h2>
+
+        </div>
+
+
+        <div id="cart-items" class="products">
+
+
+        </div>
+
+
+        <div class="product-card" style="margin-top: 30px;">
+
+            <h2>Итого:</h2>
+
+            <h2 id="cart-total">0 ₸</h2>
+
+        </div>
+
+        <a href="/checkout" class="main-button">
+            Оформить заказ
+        </a>
+
+
+        <div style="margin-top: 25px;">
+
+            <a href="/#catalog" class="main-button">
+                Продолжить покупки
+            </a>
+
+        </div>
+
+    </main>
+
+
+    <footer class="footer">
+        © 2026 VIOLET STORE. Все права защищены.
+    </footer>
+
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>

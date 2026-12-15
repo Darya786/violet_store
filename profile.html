@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мой аккаунт | VIOLET STORE</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .profile-container {
+            max-width: 650px;
+            margin: 70px auto;
+            padding: 35px;
+            background: #171020;
+            border: 1px solid #7040a0;
+            border-radius: 20px;
+            box-shadow: 0 0 30px rgba(155, 93, 229, 0.15);
+        }
+
+        .profile-container h1 {
+            color: #c084fc;
+            text-align: center;
+        }
+
+        .profile-avatar {
+            width: 90px;
+            height: 90px;
+            margin: 25px auto;
+            border-radius: 50%;
+            background: #8b45c6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 38px;
+        }
+
+        .profile-info {
+            background: #251a33;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+            color: white;
+        }
+
+        .profile-info p {
+            margin: 15px 0;
+        }
+
+        .profile-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .profile-actions a {
+            flex: 1;
+            text-align: center;
+            padding: 13px;
+            border-radius: 10px;
+            background: #8b45c6;
+            color: white;
+            text-decoration: none;
+        }
+
+        .profile-actions a:hover {
+            background: #a855f7;
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="logo">VIOLET<span>STORE</span></div>
+
+    <nav class="navigation">
+        <a href="/">Главная</a>
+        <a href="/cart">Корзина</a>
+    </nav>
+</header>
+
+<main class="profile-container">
+
+    <h1>Мой аккаунт</h1>
+
+    <div class="profile-avatar">
+        {{ user.username[0]|upper }}
+    </div>
+
+    <h2 style="text-align:center; color:white;">
+        Привет, {{ user.username }}! 💜
+    </h2>
+
+    <div class="profile-info">
+        <p><strong>Имя:</strong> {{ user.username }}</p>
+        <p><strong>Email:</strong> {{ user.email }}</p>
+        <p><strong>Дата регистрации:</strong> {{ user.created_at }}</p>
+    </div>
+
+    <div class="profile-actions">
+        <a href="/">В магазин</a>
+        <a href="/cart">Моя корзина</a>
+        <a href="/logout">Выйти</a>
+    </div>
+
+</main>
+
+</body>
+</html>

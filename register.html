@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация | VIOLET STORE</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .auth-container {
+            max-width: 430px;
+            margin: 80px auto;
+            padding: 35px;
+            background: #171020;
+            border: 1px solid #7040a0;
+            border-radius: 20px;
+            box-shadow: 0 0 30px rgba(155, 93, 229, 0.15);
+        }
+
+        .auth-container h1 {
+            text-align: center;
+            color: #c084fc;
+            margin-bottom: 10px;
+        }
+
+        .auth-subtitle {
+            text-align: center;
+            color: #aaa;
+            margin-bottom: 30px;
+        }
+
+        .auth-container label {
+            display: block;
+            margin: 15px 0 8px;
+            color: white;
+        }
+
+        .auth-container input {
+            width: 100%;
+            padding: 13px;
+            background: #251a33;
+            border: 1px solid #7040a0;
+            border-radius: 10px;
+            color: white;
+            box-sizing: border-box;
+        }
+
+        .auth-container input:focus {
+            outline: none;
+            border-color: #c084fc;
+        }
+
+        .auth-button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            background: #8b45c6;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .auth-button:hover {
+            background: #a855f7;
+        }
+
+        .auth-link {
+            text-align: center;
+            margin-top: 20px;
+            color: #bbb;
+        }
+
+        .auth-link a {
+            color: #c084fc;
+        }
+
+        .auth-error {
+            color: #ff7777;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="logo">VIOLET<span>STORE</span></div>
+    <nav class="navigation">
+        <a href="/">Главная</a>
+        <a href="/cart">Корзина</a>
+    </nav>
+</header>
+
+<main class="auth-container">
+
+    <h1>Создать аккаунт</h1>
+
+    <p class="auth-subtitle">
+        Добро пожаловать в VIOLET STORE 💜
+    </p>
+
+    {% if message %}
+        <p class="auth-error">{{ message }}</p>
+    {% endif %}
+
+    <form method="POST">
+
+        <label>Имя пользователя</label>
+        <input
+            type="text"
+            name="username"
+            placeholder="Например, Dasha"
+            required
+        >
+
+        <label>Электронная почта</label>
+        <input
+            type="email"
+            name="email"
+            placeholder="example@mail.com"
+            required
+        >
+
+        <label>Пароль</label>
+        <input
+            type="password"
+            name="password"
+            placeholder="Минимум 8 символов"
+            minlength="8"
+            required
+        >
+
+        <button type="submit" class="auth-button">
+            Зарегистрироваться
+        </button>
+
+    </form>
+
+    <p class="auth-link">
+        Уже есть аккаунт?
+        <a href="/login">Войти</a>
+    </p>
+
+</main>
+
+</body>
+</html>

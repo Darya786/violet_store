@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Редактирование | VIOLET STORE</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="logo">VIOLET<span>STORE</span></div>
+
+        <nav class="navigation">
+            <a href="/">Магазин</a>
+            <a href="/admin">Админ-панель</a>
+        </nav>
+    </header>
+
+    <main class="catalog">
+
+        <div class="section-heading">
+            <p class="subtitle">VIOLET STORE</p>
+            <h2>Редактирование товара</h2>
+        </div>
+
+        {% if message %}
+            <p class="admin-message">{{ message }}</p>
+        {% endif %}
+
+        <form method="POST" class="product-card">
+
+            <label>Название товара</label>
+            <input
+                type="text"
+                name="name"
+                value="{{ product.name }}"
+                required
+            >
+
+            <label>Описание товара</label>
+            <textarea name="description">{{ product.description or "" }}</textarea>
+
+            <label>Цена в тенге</label>
+            <input
+                type="number"
+                name="price"
+                value="{{ product.price }}"
+                min="0.01"
+                step="0.01"
+                required
+            >
+
+            <label>Ссылка на изображение</label>
+            <input
+                type="text"
+                name="image"
+                value="{{ product.image or "" }}"
+            >
+
+            <button type="submit">
+                Сохранить изменения
+            </button>
+
+        </form>
+
+        <p style="margin-top: 20px;">
+            <a href="/admin">← Вернуться в админ-панель</a>
+        </p>
+
+    </main>
+
+    <footer class="footer">
+        © 2026 VIOLET STORE
+    </footer>
+
+</body>
+</html>

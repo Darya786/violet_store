@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Оформление заказа | VIOLET STORE</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .checkout-container {
+            max-width: 550px;
+            margin: 60px auto;
+            padding: 35px;
+            background: #171020;
+            border: 1px solid #7040a0;
+            border-radius: 20px;
+        }
+
+        .checkout-container h1 {
+            color: #c084fc;
+            text-align: center;
+        }
+
+        .checkout-container label {
+            display: block;
+            color: white;
+            margin: 18px 0 8px;
+        }
+
+        .checkout-container input,
+        .checkout-container textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 13px;
+            background: #251a33;
+            border: 1px solid #7040a0;
+            border-radius: 10px;
+            color: white;
+        }
+
+        .checkout-container textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .checkout-container button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 14px;
+            background: #8b45c6;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .checkout-container button:hover {
+            background: #a855f7;
+        }
+
+        .checkout-error {
+            color: #ff7777;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <div class="logo">VIOLET<span>STORE</span></div>
+    <nav class="navigation">
+        <a href="/">Главная</a>
+        <a href="/cart">Корзина</a>
+    </nav>
+</header>
+
+<main class="checkout-container">
+    <h1>Оформление заказа</h1>
+
+    <p style="color:#aaa; text-align:center;">
+        Остался последний шаг! 💜
+    </p>
+
+    {% if message %}
+        <p class="checkout-error">{{ message }}</p>
+    {% endif %}
+
+    <form method="POST" id="checkout-form">
+
+        <input type="hidden" name="cart_data" id="cart-data">
+
+        <label>Ваше имя</label>
+        <input
+            type="text"
+            name="customer_name"
+            value="{{ username }}"
+            required
+        >
+
+        <label>Номер телефона</label>
+        <input
+            type="tel"
+            name="phone"
+            placeholder="+7 700 000 00 00"
+            required
+        >
+
+        <label>Адрес доставки</label>
+        <textarea
+            name="address"
+            placeholder="Город, улица, дом, квартира"
+            required
+        ></textarea>
+
+        <button type="submit">
+            Подтвердить заказ
+        </button>
+    </form>
+</main>
+
+<script>
+document.getElementById("checkout-form").addEventListener("submit", function(event) {
+    const cart = JSON.parse(localStorage.getItem("violetCart") || "[]");
+
+    if (!cart.length) {
+        event.preventDefault();
+        alert("Твоя корзина пуста!");
+        return;
+    }
+
+    document.getElementById("cart-data").value = JSON.stringify(
+        cart.map(item => ({
+            id: item.id,
+            quantity: item.quantity
+        }))
+    );
+});
+</script>
+
+</body>
+</html>
